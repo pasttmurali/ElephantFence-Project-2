@@ -1,0 +1,25 @@
+FINAL SMART SOLAR FARM PROTECTION SYSTEM STARTED
+Use PCF8574 buttons: Elephant/Cow/Human/Unknown + North/South/East/West
+Use potentiometers: soil moisture, pH, NPK, solar, battery, fence kV, rain, flood, water
+
+----- SMS / APP NOTIFICATION MOCK -----
+Message: North Elephant alert
+Farm: FARM_001 | Zone: North
+Animal: Elephant
+Fence Power: ON
+GPS: https://maps.google.com/?q=6.9271,79.8612
+---------------------------------------
+
+============== FIREBASE JSON MOCK ==============
+{
+  "farm_id": "FARM_001",
+  "device_id": "ESP32_GATEWAY_01",
+  "prototype": "final_academic_wokwi",
+  "fence_power": "ON",
+  "animal_detected": true,
+  "animal_type": "Elephant",
+  "animal_side": "North",
+  "deterrence": "Bee sound",
+  "message": "North Elephant alert"
+}
+================================================

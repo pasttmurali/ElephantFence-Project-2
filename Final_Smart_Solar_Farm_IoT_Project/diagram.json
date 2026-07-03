@@ -1,0 +1,934 @@
+{
+  "version": 1,
+  "author": "OpenAI - Final merged project",
+  "editor": "wokwi",
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  },
+  "parts": [
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb1",
+      "top": -250,
+      "left": -360,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": -50,
+      "left": -30,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -235,
+      "left": 210,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-pcf8574",
+      "id": "pcf",
+      "top": 180,
+      "left": -335,
+      "attrs": {
+        "address": "0x20"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": 160,
+      "left": 430,
+      "attrs": {
+        "transistor": "pnp"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": -205,
+      "left": 515,
+      "attrs": {
+        "delayTime": "2",
+        "inhibitTime": "0.3"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "us",
+      "top": -35,
+      "left": 520,
+      "attrs": {
+        "distance": "120"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 250,
+      "left": 380,
+      "attrs": {
+        "volume": "0.2"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_north",
+      "top": -15,
+      "left": 135,
+      "attrs": {
+        "color": "red",
+        "label": "NORTH"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_north",
+      "top": 23,
+      "left": 133,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_south",
+      "top": 130,
+      "left": 135,
+      "attrs": {
+        "color": "green",
+        "label": "SOUTH"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_south",
+      "top": 168,
+      "left": 133,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_east",
+      "top": 70,
+      "left": 220,
+      "attrs": {
+        "color": "blue",
+        "label": "EAST"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_east",
+      "top": 108,
+      "left": 218,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_west",
+      "top": 70,
+      "left": 50,
+      "attrs": {
+        "color": "yellow",
+        "label": "WEST"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_west",
+      "top": 108,
+      "left": 48,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alert",
+      "top": 230,
+      "left": 50,
+      "attrs": {
+        "color": "orange",
+        "label": "ALERT"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_alert",
+      "top": 268,
+      "left": 48,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_flood",
+      "top": 230,
+      "left": 135,
+      "attrs": {
+        "color": "cyan",
+        "label": "FLOOD"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_flood",
+      "top": 268,
+      "left": 133,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_wirecut",
+      "top": 230,
+      "left": 220,
+      "attrs": {
+        "color": "magenta",
+        "label": "WIRECUT"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_wirecut",
+      "top": 268,
+      "left": 218,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_elephant",
+      "top": 315,
+      "left": -375,
+      "attrs": {
+        "color": "green",
+        "label": "ELEPHANT",
+        "key": "E",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_cow",
+      "top": 315,
+      "left": -265,
+      "attrs": {
+        "color": "yellow",
+        "label": "COW",
+        "key": "C",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_human",
+      "top": 315,
+      "left": -155,
+      "attrs": {
+        "color": "blue",
+        "label": "HUMAN",
+        "key": "H",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_unknown",
+      "top": 315,
+      "left": -45,
+      "attrs": {
+        "color": "red",
+        "label": "UNKNOWN",
+        "key": "U",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_north",
+      "top": 395,
+      "left": -375,
+      "attrs": {
+        "color": "green",
+        "label": "NORTH",
+        "key": "N",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_south",
+      "top": 395,
+      "left": -265,
+      "attrs": {
+        "color": "yellow",
+        "label": "SOUTH",
+        "key": "S",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_east",
+      "top": 395,
+      "left": -155,
+      "attrs": {
+        "color": "blue",
+        "label": "EAST",
+        "key": "A",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_west",
+      "top": 395,
+      "left": -45,
+      "attrs": {
+        "color": "red",
+        "label": "WEST",
+        "key": "W",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_soil_moisture",
+      "top": 260,
+      "left": 150,
+      "rotate": 90,
+      "attrs": {
+        "value": "650",
+        "label": "SOIL %"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_soil_ph",
+      "top": 260,
+      "left": 245,
+      "rotate": 90,
+      "attrs": {
+        "value": "550",
+        "label": "SOIL pH"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_npk",
+      "top": 260,
+      "left": 340,
+      "rotate": 90,
+      "attrs": {
+        "value": "700",
+        "label": "NPK"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_solar",
+      "top": 260,
+      "left": 435,
+      "rotate": 90,
+      "attrs": {
+        "value": "750",
+        "label": "SOLAR"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_battery",
+      "top": 260,
+      "left": 530,
+      "rotate": 90,
+      "attrs": {
+        "value": "760",
+        "label": "BATTERY"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_fence",
+      "top": 420,
+      "left": 150,
+      "rotate": 90,
+      "attrs": {
+        "value": "900",
+        "label": "FENCE kV"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_rain",
+      "top": 420,
+      "left": 245,
+      "rotate": 90,
+      "attrs": {
+        "value": "100",
+        "label": "RAIN"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_flood",
+      "top": 420,
+      "left": 340,
+      "rotate": 90,
+      "attrs": {
+        "value": "100",
+        "label": "FLOOD"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_water",
+      "top": 420,
+      "left": 435,
+      "rotate": 90,
+      "attrs": {
+        "value": "100",
+        "label": "WATER"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "oled:SDA",
+      "esp:D21",
+      "green",
+      []
+    ],
+    [
+      "oled:SCL",
+      "esp:D22",
+      "green",
+      []
+    ],
+    [
+      "oled:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "oled:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pcf:SDA",
+      "esp:D21",
+      "green",
+      []
+    ],
+    [
+      "pcf:SCL",
+      "esp:D22",
+      "green",
+      []
+    ],
+    [
+      "pcf:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pcf:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pir:OUT",
+      "esp:D13",
+      "green",
+      []
+    ],
+    [
+      "pir:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pir:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "us:TRIG",
+      "esp:D5",
+      "green",
+      []
+    ],
+    [
+      "us:ECHO",
+      "esp:D18",
+      "green",
+      []
+    ],
+    [
+      "us:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "us:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "relay:IN",
+      "esp:D23",
+      "purple",
+      []
+    ],
+    [
+      "relay:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "relay:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "buzzer:1",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "buzzer:2",
+      "esp:D4",
+      "orange",
+      []
+    ],
+    [
+      "led_north:A",
+      "r_north:1",
+      "red",
+      []
+    ],
+    [
+      "r_north:2",
+      "esp:D33",
+      "red",
+      []
+    ],
+    [
+      "led_north:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "led_south:A",
+      "r_south:1",
+      "red",
+      []
+    ],
+    [
+      "r_south:2",
+      "esp:D19",
+      "red",
+      []
+    ],
+    [
+      "led_south:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "led_east:A",
+      "r_east:1",
+      "red",
+      []
+    ],
+    [
+      "r_east:2",
+      "esp:D16",
+      "red",
+      []
+    ],
+    [
+      "led_east:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "led_west:A",
+      "r_west:1",
+      "red",
+      []
+    ],
+    [
+      "r_west:2",
+      "esp:D17",
+      "red",
+      []
+    ],
+    [
+      "led_west:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "led_alert:A",
+      "r_alert:1",
+      "red",
+      []
+    ],
+    [
+      "r_alert:2",
+      "esp:D27",
+      "red",
+      []
+    ],
+    [
+      "led_alert:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "led_flood:A",
+      "r_flood:1",
+      "red",
+      []
+    ],
+    [
+      "r_flood:2",
+      "esp:D26",
+      "red",
+      []
+    ],
+    [
+      "led_flood:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "led_wirecut:A",
+      "r_wirecut:1",
+      "red",
+      []
+    ],
+    [
+      "r_wirecut:2",
+      "esp:D25",
+      "red",
+      []
+    ],
+    [
+      "led_wirecut:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "btn_elephant:1.r",
+      "pcf:P0",
+      "green",
+      []
+    ],
+    [
+      "btn_elephant:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_cow:1.r",
+      "pcf:P1",
+      "green",
+      []
+    ],
+    [
+      "btn_cow:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_human:1.r",
+      "pcf:P2",
+      "green",
+      []
+    ],
+    [
+      "btn_human:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_unknown:1.r",
+      "pcf:P3",
+      "green",
+      []
+    ],
+    [
+      "btn_unknown:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_north:1.r",
+      "pcf:P4",
+      "green",
+      []
+    ],
+    [
+      "btn_north:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_south:1.r",
+      "pcf:P5",
+      "green",
+      []
+    ],
+    [
+      "btn_south:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_east:1.r",
+      "pcf:P6",
+      "green",
+      []
+    ],
+    [
+      "btn_east:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn_west:1.r",
+      "pcf:P7",
+      "green",
+      []
+    ],
+    [
+      "btn_west:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_soil_moisture:SIG",
+      "esp:D32",
+      "orange",
+      []
+    ],
+    [
+      "pot_soil_moisture:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_soil_moisture:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_soil_ph:SIG",
+      "esp:D35",
+      "orange",
+      []
+    ],
+    [
+      "pot_soil_ph:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_soil_ph:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_npk:SIG",
+      "esp:D34",
+      "orange",
+      []
+    ],
+    [
+      "pot_npk:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_npk:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_solar:SIG",
+      "esp:VP",
+      "orange",
+      []
+    ],
+    [
+      "pot_solar:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_solar:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_battery:SIG",
+      "esp:VN",
+      "orange",
+      []
+    ],
+    [
+      "pot_battery:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_battery:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_fence:SIG",
+      "esp:D14",
+      "orange",
+      []
+    ],
+    [
+      "pot_fence:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_fence:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_rain:SIG",
+      "esp:D12",
+      "orange",
+      []
+    ],
+    [
+      "pot_rain:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_rain:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_flood:SIG",
+      "esp:D15",
+      "orange",
+      []
+    ],
+    [
+      "pot_flood:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_flood:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_water:SIG",
+      "esp:D2",
+      "orange",
+      []
+    ],
+    [
+      "pot_water:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_water:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
